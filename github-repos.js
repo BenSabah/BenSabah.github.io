@@ -3,11 +3,41 @@
     var PROFILE_URL = "https://github.com/" + GITHUB_USER;
     var CACHE_KEY = "github_repos_cache_" + GITHUB_USER;
     var CACHE_TTL_MS = 15 * 60 * 1000;
+    var PORTFOLIO_REPO = (GITHUB_USER + ".github.io").toLowerCase();
+    var HIDDEN_REPOS = {
+        "bensabah.github.io": true,
+        "sheqel-info": true
+    };
+
+    var FEATURED_PROJECTS = [
+        {
+            repoName: "Sheqel-Info",
+            title: "Sheqel Info",
+            tag: "Static \u2022 Backup Mirror",
+            tagSuffix: "Static Backup Mirror",
+            description: "Static backup mirror deployment of Sheqel Info, hosted at sheqel-info.bensabah.com.",
+            liveUrl: "https://sheqel-info.bensabah.com/",
+            repoUrl: PROFILE_URL + "/Sheqel-Info",
+            preferRepoDescription: false
+        },
+        {
+            repoName: "Hobbyt",
+            title: "Hobbyt",
+            tag: "Render \u2022 Live",
+            tagSuffix: "Hosted on Render",
+            description: "Web application hosted on Render at hobbyt.bensabah.com.",
+            liveUrl: "https://hobbyt.bensabah.com/",
+            repoUrl: "",
+            preferRepoDescription: true,
+            noteSuffix: "Hosted on Render."
+        }
+    ];
 
     var homeGrid = document.querySelector(".js-home-repos");
-    var projectsGrid = document.querySelector(".js-projects-grid");
+    var reposGrid = document.querySelector(".js-repos-grid");
+    var runnableGrid = document.querySelector(".js-runnable-projects-grid");
 
-    if (!homeGrid && !projectsGrid) {
+    if (!homeGrid && !reposGrid && !runnableGrid) {
         return;
     }
 
@@ -52,6 +82,28 @@
 
     function isSafeHttpUrl(value) {
         return typeof value === "string" && /^https?:\/\//i.test(value.trim());
+    }
+
+    function resolveLiveUrl(repo) {
+        if (isSafeHttpUrl(repo.homepage)) {
+            return repo.homepage.trim();
+        }
+        if (repo.has_pages && repo.name && repo.name.toLowerCase() !== PORTFOLIO_REPO) {
+            return "https://" + GITHUB_USER.toLowerCase() + ".github.io/" + encodeURIComponent(repo.name) + "/";
+        }
+        return "";
+    }
+
+    function formatHostname(url) {
+        try {
+            return new URL(url).host;
+        } catch (err) {
+            return url;
+        }
+    }
+
+    function normalizeUrl(url) {
+        return typeof url === "string" ? url.trim().replace(/\/+$/, "").toLowerCase() : "";
     }
 
     function formatDate(isoDate) {
@@ -107,12 +159,55 @@
         repoLink.rel = "noopener noreferrer";
         actions.appendChild(repoLink);
 
-        if (isSafeHttpUrl(repo.homepage)) {
-            var demoLink = createEl("a", "repo-link repo-link-demo", "Live Demo \u2192");
-            demoLink.href = repo.homepage.trim();
+        var liveUrl = resolveLiveUrl(repo);
+        if (liveUrl) {
+            var demoLink = createEl("a", "repo-link repo-link-demo", "Live App \u2192");
+            demoLink.href = liveUrl;
             demoLink.target = "_blank";
             demoLink.rel = "noopener noreferrer";
             actions.appendChild(demoLink);
+        }
+
+        card.appendChild(actions);
+        return card;
+    }
+
+    function buildRunnableCard(project) {
+        var card = createEl("article", "card repo-card");
+        var body = createEl("div");
+
+        body.appendChild(createEl("span", "card-tag", project.tag));
+        body.appendChild(createEl("h3", "card-heading", project.title));
+        body.appendChild(createEl("p", "card-text", project.description));
+        body.appendChild(createEl("div", "project-host", formatHostname(project.liveUrl)));
+
+        if (typeof project.stars === "number") {
+            var meta = createEl("div", "repo-meta");
+            meta.appendChild(createEl("span", "", "Stars: " + project.stars));
+            if (project.updatedAt) {
+                var updatedText = formatDate(project.updatedAt);
+                if (updatedText) {
+                    meta.appendChild(createEl("span", "", "Updated " + updatedText));
+                }
+            }
+            body.appendChild(meta);
+        }
+
+        card.appendChild(body);
+
+        var actions = createEl("div", "repo-actions");
+        var launchLink = createEl("a", "repo-link repo-link-demo", "Launch App \u2192");
+        launchLink.href = project.liveUrl;
+        launchLink.target = "_blank";
+        launchLink.rel = "noopener noreferrer";
+        actions.appendChild(launchLink);
+
+        if (isSafeHttpUrl(project.repoUrl)) {
+            var codeLink = createEl("a", "repo-link", "Source Code \u2192");
+            codeLink.href = project.repoUrl;
+            codeLink.target = "_blank";
+            codeLink.rel = "noopener noreferrer";
+            actions.appendChild(codeLink);
         }
 
         card.appendChild(actions);
@@ -200,16 +295,23 @@
                 filtersEl.querySelectorAll(".filter-pill").forEach(function (pill) {
                     pill.classList.toggle("is-active", pill.textContent === lang);
                 });
-                renderProjectsGrid();
+                renderReposGrid();
             });
             filtersEl.appendChild(btn);
+        });
+    }
+
+    function getVisibleRepos(repos) {
+        return repos.filter(function (repo) {
+            var key = (repo && repo.name) ? repo.name.toLowerCase() : "";
+            return key && !HIDDEN_REPOS[key];
         });
     }
 
     function getFilteredRepos() {
         var query = state.query.toLowerCase();
 
-        var filtered = state.repos.filter(function (repo) {
+        var filtered = getVisibleRepos(state.repos).filter(function (repo) {
             var matchesLanguage = state.language === "All" || repo.language === state.language;
             if (!matchesLanguage) {
                 return false;
@@ -235,21 +337,21 @@
         return filtered;
     }
 
-    function renderProjectsGrid() {
-        if (!projectsGrid) {
+    function renderReposGrid() {
+        if (!reposGrid) {
             return;
         }
 
         var repos = getFilteredRepos();
-        projectsGrid.textContent = "";
+        reposGrid.textContent = "";
 
         if (!repos.length) {
-            renderMessage(projectsGrid, "No repositories match your current filter.", false);
+            renderMessage(reposGrid, "No repositories match your current filter.", false);
             return;
         }
 
         repos.forEach(function (repo) {
-            projectsGrid.appendChild(buildRepoCard(repo));
+            reposGrid.appendChild(buildRepoCard(repo));
         });
     }
 
@@ -273,27 +375,114 @@
         });
     }
 
+    function renderRunnableProjects(repos) {
+        if (!runnableGrid) {
+            return;
+        }
+
+        var byName = {};
+        var byLiveUrl = {};
+        repos.forEach(function (repo) {
+            if (repo.name) {
+                byName[repo.name.toLowerCase()] = repo;
+            }
+            var repoLiveUrl = normalizeUrl(resolveLiveUrl(repo));
+            if (repoLiveUrl) {
+                byLiveUrl[repoLiveUrl] = repo;
+            }
+        });
+
+        var seenNames = {};
+        var seenUrls = {};
+        var cards = [];
+
+        FEATURED_PROJECTS.forEach(function (entry) {
+            var key = entry.repoName.toLowerCase();
+            var match = byName[key] || byLiveUrl[normalizeUrl(entry.liveUrl)];
+            var liveUrl = (match && isSafeHttpUrl(match.homepage)) ? match.homepage.trim() : entry.liveUrl;
+            var description = entry.description;
+
+            if (entry.preferRepoDescription && match && match.description) {
+                description = match.description;
+                if (entry.noteSuffix && description.toLowerCase().indexOf("render") === -1) {
+                    description += " (" + entry.noteSuffix + ")";
+                }
+            }
+
+            seenNames[key] = true;
+            if (match && match.name) {
+                seenNames[match.name.toLowerCase()] = true;
+            }
+            seenUrls[normalizeUrl(liveUrl)] = true;
+
+            cards.push({
+                title: entry.title,
+                tag: (match && match.language) ? match.language + " \u2022 " + entry.tagSuffix : entry.tag,
+                description: description,
+                liveUrl: liveUrl,
+                repoUrl: (match && isSafeHttpUrl(match.html_url)) ? match.html_url : entry.repoUrl,
+                stars: match ? match.stargazers_count : undefined,
+                updatedAt: match ? match.updated_at : ""
+            });
+        });
+
+        repos.forEach(function (repo) {
+            var key = (repo.name || "").toLowerCase();
+            if (!key || seenNames[key] || key === PORTFOLIO_REPO) {
+                return;
+            }
+
+            var liveUrl = resolveLiveUrl(repo);
+            var normalizedLiveUrl = normalizeUrl(liveUrl);
+            if (!liveUrl || seenUrls[normalizedLiveUrl]) {
+                return;
+            }
+
+            seenNames[key] = true;
+            seenUrls[normalizedLiveUrl] = true;
+            cards.push({
+                title: repo.name,
+                tag: repo.language ? repo.language + " \u2022 Live" : "Live Web App",
+                description: repo.description || "Deployed web project.",
+                liveUrl: liveUrl,
+                repoUrl: repo.html_url,
+                stars: repo.stargazers_count,
+                updatedAt: repo.updated_at
+            });
+        });
+
+        runnableGrid.textContent = "";
+        cards.forEach(function (project) {
+            runnableGrid.appendChild(buildRunnableCard(project));
+        });
+    }
+
     function applyRepos(repos) {
+        var visibleRepos = getVisibleRepos(repos);
         state.repos = repos;
-        renderHomeRepos(repos);
-        renderStats(repos);
-        renderLanguageFilters(repos);
-        renderProjectsGrid();
+        renderHomeRepos(visibleRepos);
+        renderStats(visibleRepos);
+        renderLanguageFilters(visibleRepos);
+        renderReposGrid();
+        renderRunnableProjects(repos);
     }
 
     if (searchInput) {
         searchInput.addEventListener("input", function () {
             state.query = searchInput.value.trim();
-            renderProjectsGrid();
+            renderReposGrid();
         });
     }
 
     if (sortSelect) {
         sortSelect.addEventListener("change", function () {
             state.sort = sortSelect.value;
-            renderProjectsGrid();
+            renderReposGrid();
         });
     }
+
+    // Show curated live projects immediately before the GitHub API responds.
+    renderRunnableProjects([]);
 
     var cached = readCache();
     if (cached) {
@@ -321,8 +510,8 @@
             if (homeGrid) {
                 renderMessage(homeGrid, "Unable to load live repositories right now.", true);
             }
-            if (projectsGrid) {
-                renderMessage(projectsGrid, "Unable to load live repositories right now.", true);
+            if (reposGrid) {
+                renderMessage(reposGrid, "Unable to load live repositories right now.", true);
             }
         });
 })();
