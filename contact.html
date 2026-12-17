@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Ben</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="page.css">
+</head>
+
+<body>
+<nav class="menu js-menu-items-wrapper">
+    <ol>
+        <li class="menu-item js-menu-item"
+            data-morph="M 418.1,159.8 C 460.9,222.9 497,321.5 452.4,383.4 417.2,432.4 371.2,405.6 271.3,420.3 137.2,440 90.45,500.6 42.16,442.8 -9.572,381 86.33,289.1 117.7,215.5 144.3,153.4 145.7,54.21 212.7,36.25 290.3,15.36 373.9,94.6 418.1,159.8 Z">
+            <a href="index.html">Home</a>
+        </li>
+        <li class="menu-item js-menu-item"
+            data-morph="M 378.1,121.2 C 408.4,150 417.2,197.9 411,245.8 404.8,293.7 383.5,341.7 353.4,370.7 303.2,419.1 198.7,427.7 144.5,383.8 86.18,336.5 67.13,221.3 111.9,161 138.6,125 188.9,99.62 240.7,90.92 292.4,82.24 345.6,90.32 378.1,121.2 Z">
+            <a href="projects.html">Projects</a>
+        </li>
+        <li class="menu-item js-menu-item is-active"
+            data-morph="M 189,80.37 C 232.6,46.67 352.5,67.06 350.9,124.1 349.5,173.4 311.7,168 312.4,248.1 312.9,301.1 382.5,319.2 368.5,379.1 349.4,460.6 137.7,467.5 117.6,386.3 98.68,309.7 171.5,292.2 183.6,240.1 195.7,188.2 123.8,130.7 189,80.37 Z">
+            <a href="contact.html" aria-current="page">Contact</a>
+        </li>
+    </ol>
+    <div class="menu-shape js-shape">
+        <svg viewBox="0 0 500 500">
+            <defs>
+                <linearGradient id="main-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="10%"/>
+                    <stop offset="100%"/>
+                </linearGradient>
+            </defs>
+            <path class="js-items-shape-path"
+                  d="M 189,80.37 C 232.6,46.67 352.5,67.06 350.9,124.1 349.5,173.4 311.7,168 312.4,248.1 312.9,301.1 382.5,319.2 368.5,379.1 349.4,460.6 137.7,467.5 117.6,386.3 98.68,309.7 171.5,292.2 183.6,240.1 195.7,188.2 123.8,130.7 189,80.37 Z"></path>
+        </svg>
+    </div>
+</nav>
+
+<main class="page-content">
+    <header class="hero">
+        <span class="hero-eyebrow">Get In Touch</span>
+        <h1 class="hero-title">Contact</h1>
+        <p class="hero-lead">
+            Want to talk through a project, hunt down a tricky bug, or connect about developer opportunities? Send a
+            message below or reach me on GitHub.
+        </p>
+    </header>
+
+    <section class="section">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <article class="card">
+                    <span class="card-tag">Collaboration</span>
+                    <h2 class="card-heading">Projects &amp; Ideas</h2>
+                    <p class="card-text">
+                        Always open to building practical tools, contributing to repositories, and learning new stacks.
+                    </p>
+                </article>
+                <article class="card">
+                    <span class="card-tag">Troubleshooting</span>
+                    <h2 class="card-heading">Bug Fixes &amp; Code Help</h2>
+                    <p class="card-text">
+                        Have an issue that needs a fresh pair of eyes or cleanup? Share the details and context.
+                    </p>
+                </article>
+                <article class="card">
+                    <span class="card-tag">Profiles</span>
+                    <h2 class="card-heading">Online Presence</h2>
+                    <p class="card-text">
+                        Check out my public repositories directly on GitHub.
+                    </p>
+                    <div class="social-row">
+                        <a class="social-pill" href="https://github.com/BenSabah" target="_blank" rel="noopener noreferrer">
+                            github.com/BenSabah
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <form class="contact-form js-contact-form" action="https://script.google.com/macros/s/AKfycbzrfFvWwbfJXn-Dp0NfBBL-Y__c0VoxSYQuI5caQoAqUZLI-AphxVsNG161lKDkndoXEg/exec" method="POST">
+                <input class="form-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <div class="form-field">
+                    <label for="contact-name">Name</label>
+                    <input id="contact-name" name="name" type="text" maxlength="120" placeholder="Your name" required>
+                </div>
+                <div class="form-field">
+                    <label for="contact-email">Email</label>
+                    <input id="contact-email" name="email" type="email" maxlength="254" placeholder="you@example.com" required>
+                </div>
+                <div class="form-field">
+                    <label for="contact-topic">Topic</label>
+                    <select id="contact-topic" name="topic">
+                        <option value="Project Collaboration">Project Collaboration</option>
+                        <option value="Bug Fix / Code Review">Bug Fix / Code Review</option>
+                        <option value="Job / Opportunity">Job / Opportunity</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" maxlength="3000" placeholder="Write your message..." required></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Send Message</button>
+                <div class="form-status js-form-status" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <span>Ben &mdash; Contact</span>
+        <a href="index.html">&larr; Back to Home</a>
+    </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MorphSVGPlugin.min.js"></script>
+<script src="menu.js"></script>
+<script src="contact.js"></script>
+
+</body>
+</html>

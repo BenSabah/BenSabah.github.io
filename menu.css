@@ -1,0 +1,155 @@
+:root {
+    --purple-rgb: 100, 38, 203;
+    --purple-soft-rgb: 162, 108, 255;
+    --pink-rgb: 243, 78, 164;
+    --bg-rgb: 7, 3, 13;
+    --text-muted-rgb: 214, 200, 235;
+    --error-rgb: 248, 113, 113;
+
+    --blob-purple: rgb(var(--purple-rgb));
+    --blob-purple-soft: rgb(var(--purple-soft-rgb));
+    --blob-pink: rgb(var(--pink-rgb));
+    --bg-base: rgb(var(--bg-rgb));
+    --bg-option: #120822;
+    --text-primary: #ffffff;
+    --text-muted: rgb(var(--text-muted-rgb));
+    --text-dim: rgba(var(--text-muted-rgb), 0.65);
+    --error-color: rgb(var(--error-rgb));
+
+    --blob-gradient: linear-gradient(90deg, var(--blob-purple) 0%, var(--blob-pink) 100%);
+    --hero-gradient: linear-gradient(90deg, var(--text-primary) 10%, var(--blob-purple-soft) 55%, var(--blob-pink) 100%);
+    --card-gradient: linear-gradient(145deg, rgba(var(--purple-rgb), 0.14), rgba(var(--pink-rgb), 0.06));
+    --eyebrow-gradient: linear-gradient(90deg, rgba(var(--purple-rgb), 0.28), rgba(var(--pink-rgb), 0.22));
+    --status-gradient: linear-gradient(90deg, rgba(var(--purple-rgb), 0.26), rgba(var(--pink-rgb), 0.16));
+
+    --surface-input: rgba(var(--bg-rgb), 0.8);
+    --surface-tinted: rgba(var(--purple-rgb), 0.14);
+    --surface-tinted-soft: rgba(var(--purple-rgb), 0.12);
+    --surface-hover: rgba(var(--pink-rgb), 0.16);
+    --surface-error: rgba(var(--error-rgb), 0.14);
+
+    --border-subtle: rgba(var(--purple-soft-rgb), 0.28);
+    --border-muted: rgba(var(--purple-soft-rgb), 0.18);
+    --border-control: rgba(var(--purple-soft-rgb), 0.48);
+    --border-accent: rgba(var(--pink-rgb), 0.48);
+
+    --shadow-primary: 0 8px 24px rgba(var(--purple-rgb), 0.4), 0 4px 16px rgba(var(--pink-rgb), 0.25);
+    --shadow-primary-hover: 0 10px 28px rgba(var(--purple-rgb), 0.55), 0 6px 20px rgba(var(--pink-rgb), 0.4);
+    --shadow-card-hover: 0 12px 28px rgba(var(--purple-rgb), 0.28);
+    --shadow-focus: 0 0 0 3px rgba(var(--pink-rgb), 0.22);
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4%;
+    background-color: var(--bg-base);
+    background-image:
+        radial-gradient(circle at 18% 12%, rgba(var(--purple-rgb), 0.22), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(var(--pink-rgb), 0.16), transparent 42%);
+    color: var(--text-primary);
+}
+
+*,
+:after,
+:before {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.menu {
+    position: relative;
+    padding: 30px 0;
+    z-index: 10;
+}
+
+.menu a:focus-visible {
+    outline: 2px solid var(--blob-pink);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.menu > ol {
+    display: flex;
+}
+
+.menu > ol > .menu-item {
+    position: relative;
+}
+
+.menu > ol > .menu-item > a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: clamp(24px, 2.5vw, 44px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 25px;
+    display: block;
+}
+
+.menu .menu-shape {
+    position: absolute;
+    left: -62px;
+    top: -55px;
+    z-index: -1;
+}
+
+.menu .menu-shape svg {
+    display: block;
+    width: clamp(110px, 10vw, 180px);
+    aspect-ratio: 1;
+}
+
+#main-gradient stop:first-child {
+    stop-color: var(--blob-purple);
+}
+
+#main-gradient stop:last-child {
+    stop-color: var(--blob-pink);
+}
+
+.menu .menu-shape path {
+    fill: url(#main-gradient);
+}
+
+@media only screen and (max-width: 1440px) {
+    .menu .menu-shape {
+        left: -32px;
+    }
+}
+
+@media only screen and (max-width: 1180px) {
+    .menu .menu-shape {
+        left: -15px;
+        top: -62px;
+    }
+}
+
+@media only screen and (max-width: 800px) {
+    body {
+        align-items: flex-start;
+        padding-left: 50px;
+        padding-right: 24px;
+    }
+
+    .menu > ol,
+    .menu > ol > .menu-item {
+        display: block;
+    }
+
+    .menu > ol > .menu-item > a {
+        margin: 30px 0;
+        font-size: 30px;
+    }
+
+    .menu .menu-shape {
+        left: -35px;
+    }
+
+    .menu .menu-shape svg {
+        width: 80px;
+    }
+}

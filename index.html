@@ -1,1 +1,138 @@
-<H1>HELLO WORLD</H1>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ben — Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="page.css">
+</head>
+
+<body>
+<nav class="menu js-menu-items-wrapper">
+    <ol>
+        <li class="menu-item js-menu-item is-active"
+            data-morph="M 418.1,159.8 C 460.9,222.9 497,321.5 452.4,383.4 417.2,432.4 371.2,405.6 271.3,420.3 137.2,440 90.45,500.6 42.16,442.8 -9.572,381 86.33,289.1 117.7,215.5 144.3,153.4 145.7,54.21 212.7,36.25 290.3,15.36 373.9,94.6 418.1,159.8 Z">
+            <a href="index.html" aria-current="page">Home</a>
+        </li>
+        <li class="menu-item js-menu-item"
+            data-morph="M 378.1,121.2 C 408.4,150 417.2,197.9 411,245.8 404.8,293.7 383.5,341.7 353.4,370.7 303.2,419.1 198.7,427.7 144.5,383.8 86.18,336.5 67.13,221.3 111.9,161 138.6,125 188.9,99.62 240.7,90.92 292.4,82.24 345.6,90.32 378.1,121.2 Z">
+            <a href="projects.html">Projects</a>
+        </li>
+        <li class="menu-item js-menu-item"
+            data-morph="M 189,80.37 C 232.6,46.67 352.5,67.06 350.9,124.1 349.5,173.4 311.7,168 312.4,248.1 312.9,301.1 382.5,319.2 368.5,379.1 349.4,460.6 137.7,467.5 117.6,386.3 98.68,309.7 171.5,292.2 183.6,240.1 195.7,188.2 123.8,130.7 189,80.37 Z">
+            <a href="contact.html">Contact</a>
+        </li>
+    </ol>
+    <div class="menu-shape js-shape">
+        <svg viewBox="0 0 500 500">
+            <defs>
+                <linearGradient id="main-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="10%"/>
+                    <stop offset="100%"/>
+                </linearGradient>
+            </defs>
+            <path class="js-items-shape-path"
+                  d="M 418.1,159.8 C 460.9,222.9 497,321.5 452.4,383.4 417.2,432.4 371.2,405.6 271.3,420.3 137.2,440 90.45,500.6 42.16,442.8 -9.572,381 86.33,289.1 117.7,215.5 144.3,153.4 145.7,54.21 212.7,36.25 290.3,15.36 373.9,94.6 418.1,159.8 Z"></path>
+        </svg>
+    </div>
+</nav>
+
+<main class="page-content">
+    <header class="hero">
+        <span class="hero-eyebrow">Software Developer &bull; Problem Solver</span>
+        <h1 class="hero-title">Hi, I&rsquo;m Ben.</h1>
+        <p class="hero-lead">
+            I&rsquo;m a passionate developer who loves learning how systems tick, tracking down tricky bugs, and
+            turning messy problems into clean, reliable solutions.
+        </p>
+    </header>
+
+    <section class="section">
+        <h2 class="section-title">How I Work</h2>
+        <p class="section-subtitle">
+            Curiosity-driven engineering focused on root-cause debugging, efficient code, and shipping reliable software.
+        </p>
+        <div class="card-grid">
+            <article class="card">
+                <span class="card-tag">Debugging</span>
+                <h3 class="card-heading">Fix Root Causes</h3>
+                <p class="card-text">
+                    I enjoy digging past symptoms to understand why something broke and fixing it cleanly for good.
+                </p>
+            </article>
+            <article class="card">
+                <span class="card-tag">Growth</span>
+                <h3 class="card-heading">Always Learning</h3>
+                <p class="card-text">
+                    From mobile apps to front-end architecture, I pick up new languages and tools by building real
+                    projects.
+                </p>
+            </article>
+            <article class="card">
+                <span class="card-tag">Efficiency</span>
+                <h3 class="card-heading">Clean &amp; Efficient Code</h3>
+                <p class="card-text">
+                    Removing redundant work, avoiding unnecessary bottlenecks, and keeping code fast, lean, and easy to
+                    maintain.
+                </p>
+            </article>
+            <article class="card">
+                <span class="card-tag">Collaboration</span>
+                <h3 class="card-heading">Open to Ideas</h3>
+                <p class="card-text">
+                    Always glad to compare approaches, review code, or collaborate on interesting builds and fixes.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Recent Repositories</h2>
+                <p class="section-subtitle">
+                    Latest original public projects pulled directly from GitHub.
+                </p>
+            </div>
+            <a class="section-link" href="projects.html">View All Projects &rarr;</a>
+        </div>
+        <div class="card-grid card-grid-wide js-home-repos" aria-live="polite">
+            <div class="status-message">Loading latest repositories from @BenSabah&hellip;</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Find Me Online</h2>
+        <p class="section-subtitle">
+            Browse my code on GitHub or reach out directly through the contact page.
+        </p>
+        <div class="social-row">
+            <a class="social-pill" href="https://github.com/BenSabah" target="_blank" rel="noopener noreferrer">
+                GitHub (@BenSabah)
+            </a>
+            <a class="social-pill" href="projects.html">
+                Portfolio Repositories
+            </a>
+            <a class="social-pill" href="contact.html">
+                Send a Message
+            </a>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <span>Ben &mdash; Developer Portfolio</span>
+        <a href="projects.html">Browse Projects &rarr;</a>
+    </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MorphSVGPlugin.min.js"></script>
+<script src="menu.js"></script>
+<script src="github-repos.js"></script>
+
+</body>
+</html>
