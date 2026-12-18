@@ -11,14 +11,14 @@
 
     var FEATURED_PROJECTS = [
         {
-            repoName: "Sheqel-Info",
-            title: "Sheqel Info",
-            tag: "Static \u2022 Backup Mirror",
-            tagSuffix: "Static Backup Mirror",
-            description: "Static backup mirror deployment of Sheqel Info, hosted at sheqel-info.bensabah.com.",
-            liveUrl: "https://sheqel-info.bensabah.com/",
-            repoUrl: PROFILE_URL + "/Sheqel-Info",
-            preferRepoDescription: false
+            repoName: "DangerousDave2.0",
+            title: "Dangerous Dave 2.0",
+            tag: "JavaScript \u2022 GitHub Pages",
+            tagSuffix: "GitHub Pages",
+            description: "Browser remake of the classic Dangerous Dave platformer built with JavaScript and PixiJS.",
+            liveUrl: "https://bensabah.github.io/DangerousDave2.0/",
+            repoUrl: PROFILE_URL + "/DangerousDave2.0",
+            preferRepoDescription: true
         },
         {
             repoName: "Hobbyt",
@@ -42,14 +42,14 @@
             preferRepoDescription: true
         },
         {
-            repoName: "DangerousDave2.0",
-            title: "Dangerous Dave 2.0",
-            tag: "JavaScript \u2022 GitHub Pages",
-            tagSuffix: "GitHub Pages",
-            description: "Browser remake of the classic Dangerous Dave platformer built with JavaScript and PixiJS.",
-            liveUrl: "https://bensabah.github.io/DangerousDave2.0/",
-            repoUrl: PROFILE_URL + "/DangerousDave2.0",
-            preferRepoDescription: true
+            repoName: "Sheqel-Info",
+            title: "Sheqel Info",
+            tag: "Static \u2022 Backup Mirror",
+            tagSuffix: "Static Backup Mirror",
+            description: "Static backup mirror deployment of Sheqel Info, hosted at sheqel-info.bensabah.com.",
+            liveUrl: "https://sheqel-info.bensabah.com/",
+            repoUrl: PROFILE_URL + "/Sheqel-Info",
+            preferRepoDescription: false
         }
     ];
 
