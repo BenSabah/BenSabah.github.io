@@ -40,6 +40,16 @@
             liveUrl: "https://bensabah.github.io/Base64-Image-Viewer/",
             repoUrl: PROFILE_URL + "/Base64-Image-Viewer",
             preferRepoDescription: true
+        },
+        {
+            repoName: "DangerousDave2.0",
+            title: "Dangerous Dave 2.0",
+            tag: "JavaScript \u2022 GitHub Pages",
+            tagSuffix: "GitHub Pages",
+            description: "Browser remake of the classic Dangerous Dave platformer built with JavaScript and PixiJS.",
+            liveUrl: "https://bensabah.github.io/DangerousDave2.0/",
+            repoUrl: PROFILE_URL + "/DangerousDave2.0",
+            preferRepoDescription: true
         }
     ];
 
@@ -104,14 +114,6 @@
         return "";
     }
 
-    function formatHostname(url) {
-        try {
-            return new URL(url).host;
-        } catch (err) {
-            return url;
-        }
-    }
-
     function normalizeUrl(url) {
         return typeof url === "string" ? url.trim().replace(/\/+$/, "").toLowerCase() : "";
     }
@@ -151,9 +153,8 @@
         return link;
     }
 
-    function buildRepoMeta(stars, forks, updatedAt) {
+    function buildRepoMeta(forks, updatedAt) {
         var meta = createEl("div", "repo-meta");
-        meta.appendChild(createEl("span", "", "Stars: " + stars));
         if (typeof forks === "number") {
             meta.appendChild(createEl("span", "", "Forks: " + forks));
         }
@@ -163,7 +164,7 @@
                 meta.appendChild(createEl("span", "", "Updated " + updatedText));
             }
         }
-        return meta;
+        return meta.childNodes.length ? meta : null;
     }
 
     function replaceChildren(container, nodes) {
@@ -186,7 +187,10 @@
             "card-text",
             repo.description || "Open-source project on GitHub."
         ));
-        body.appendChild(buildRepoMeta(repo.stargazers_count, repo.forks_count, repo.updated_at));
+        var meta = buildRepoMeta(repo.forks_count, repo.updated_at);
+        if (meta) {
+            body.appendChild(meta);
+        }
         card.appendChild(body);
 
         var actions = createEl("div", "repo-actions");
@@ -212,10 +216,10 @@
         body.appendChild(createEl("span", "card-tag", project.tag));
         body.appendChild(createEl("h3", "card-heading", project.title));
         body.appendChild(createEl("p", "card-text", project.description));
-        body.appendChild(createEl("div", "project-host", formatHostname(project.liveUrl)));
 
-        if (typeof project.stars === "number") {
-            body.appendChild(buildRepoMeta(project.stars, null, project.updatedAt));
+        var meta = buildRepoMeta(null, project.updatedAt);
+        if (meta) {
+            body.appendChild(meta);
         }
 
         card.appendChild(body);
@@ -417,7 +421,6 @@
                 description: description,
                 liveUrl: liveUrl,
                 repoUrl: (match && isSafeHttpUrl(match.html_url)) ? match.html_url : entry.repoUrl,
-                stars: match ? match.stargazers_count : undefined,
                 updatedAt: match ? match.updated_at : ""
             });
         });
@@ -442,7 +445,6 @@
                 description: repo.description || "Deployed web project.",
                 liveUrl: liveUrl,
                 repoUrl: repo.html_url,
-                stars: repo.stargazers_count,
                 updatedAt: repo.updated_at
             });
         });
