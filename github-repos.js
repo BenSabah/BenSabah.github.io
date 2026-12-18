@@ -30,6 +30,16 @@
             repoUrl: "",
             preferRepoDescription: true,
             noteSuffix: "Hosted on Render."
+        },
+        {
+            repoName: "Base64-Image-Viewer",
+            title: "Base64 Image Viewer",
+            tag: "HTML \u2022 GitHub Pages",
+            tagSuffix: "GitHub Pages",
+            description: "Client-side Base64 image viewer, format counter, and batch ZIP downloader.",
+            liveUrl: "https://bensabah.github.io/Base64-Image-Viewer/",
+            repoUrl: PROFILE_URL + "/Base64-Image-Viewer",
+            preferRepoDescription: true
         }
     ];
 
@@ -118,6 +128,10 @@
         });
     }
 
+    function compareByUpdatedDesc(a, b) {
+        return (Date.parse(b.updated_at) || 0) - (Date.parse(a.updated_at) || 0);
+    }
+
     function createEl(tag, className, text) {
         var el = document.createElement(tag);
         if (className) {
@@ -127,6 +141,38 @@
             el.textContent = text;
         }
         return el;
+    }
+
+    function createExternalLink(className, text, href) {
+        var link = createEl("a", className, text);
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        return link;
+    }
+
+    function buildRepoMeta(stars, forks, updatedAt) {
+        var meta = createEl("div", "repo-meta");
+        meta.appendChild(createEl("span", "", "Stars: " + stars));
+        if (typeof forks === "number") {
+            meta.appendChild(createEl("span", "", "Forks: " + forks));
+        }
+        if (updatedAt) {
+            var updatedText = formatDate(updatedAt);
+            if (updatedText) {
+                meta.appendChild(createEl("span", "", "Updated " + updatedText));
+            }
+        }
+        return meta;
+    }
+
+    function replaceChildren(container, nodes) {
+        var fragment = document.createDocumentFragment();
+        nodes.forEach(function (node) {
+            fragment.appendChild(node);
+        });
+        container.textContent = "";
+        container.appendChild(fragment);
     }
 
     function buildRepoCard(repo) {
@@ -140,32 +186,19 @@
             "card-text",
             repo.description || "Open-source project on GitHub."
         ));
-
-        var meta = createEl("div", "repo-meta");
-        meta.appendChild(createEl("span", "", "Stars: " + repo.stargazers_count));
-        meta.appendChild(createEl("span", "", "Forks: " + repo.forks_count));
-
-        var updatedText = formatDate(repo.updated_at);
-        if (updatedText) {
-            meta.appendChild(createEl("span", "", "Updated " + updatedText));
-        }
-        body.appendChild(meta);
+        body.appendChild(buildRepoMeta(repo.stargazers_count, repo.forks_count, repo.updated_at));
         card.appendChild(body);
 
         var actions = createEl("div", "repo-actions");
-        var repoLink = createEl("a", "repo-link", "View Code \u2192");
-        repoLink.href = isSafeHttpUrl(repo.html_url) ? repo.html_url : PROFILE_URL;
-        repoLink.target = "_blank";
-        repoLink.rel = "noopener noreferrer";
-        actions.appendChild(repoLink);
+        actions.appendChild(createExternalLink(
+            "repo-link",
+            "View Code \u2192",
+            isSafeHttpUrl(repo.html_url) ? repo.html_url : PROFILE_URL
+        ));
 
         var liveUrl = resolveLiveUrl(repo);
         if (liveUrl) {
-            var demoLink = createEl("a", "repo-link repo-link-demo", "Live App \u2192");
-            demoLink.href = liveUrl;
-            demoLink.target = "_blank";
-            demoLink.rel = "noopener noreferrer";
-            actions.appendChild(demoLink);
+            actions.appendChild(createExternalLink("repo-link repo-link-demo", "Live App \u2192", liveUrl));
         }
 
         card.appendChild(actions);
@@ -182,32 +215,16 @@
         body.appendChild(createEl("div", "project-host", formatHostname(project.liveUrl)));
 
         if (typeof project.stars === "number") {
-            var meta = createEl("div", "repo-meta");
-            meta.appendChild(createEl("span", "", "Stars: " + project.stars));
-            if (project.updatedAt) {
-                var updatedText = formatDate(project.updatedAt);
-                if (updatedText) {
-                    meta.appendChild(createEl("span", "", "Updated " + updatedText));
-                }
-            }
-            body.appendChild(meta);
+            body.appendChild(buildRepoMeta(project.stars, null, project.updatedAt));
         }
 
         card.appendChild(body);
 
         var actions = createEl("div", "repo-actions");
-        var launchLink = createEl("a", "repo-link repo-link-demo", "Launch App \u2192");
-        launchLink.href = project.liveUrl;
-        launchLink.target = "_blank";
-        launchLink.rel = "noopener noreferrer";
-        actions.appendChild(launchLink);
+        actions.appendChild(createExternalLink("repo-link repo-link-demo", "Launch App \u2192", project.liveUrl));
 
         if (isSafeHttpUrl(project.repoUrl)) {
-            var codeLink = createEl("a", "repo-link", "Source Code \u2192");
-            codeLink.href = project.repoUrl;
-            codeLink.target = "_blank";
-            codeLink.rel = "noopener noreferrer";
-            actions.appendChild(codeLink);
+            actions.appendChild(createExternalLink("repo-link", "Source Code \u2192", project.repoUrl));
         }
 
         card.appendChild(actions);
@@ -215,18 +232,11 @@
     }
 
     function renderMessage(container, text, includeGitHubLink) {
-        container.textContent = "";
         var box = createEl("div", "status-message", text + " ");
-
         if (includeGitHubLink) {
-            var link = createEl("a", "", "Browse on GitHub \u2192");
-            link.href = PROFILE_URL + "?tab=repositories";
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            box.appendChild(link);
+            box.appendChild(createExternalLink("", "Browse on GitHub \u2192", PROFILE_URL + "?tab=repositories"));
         }
-
-        container.appendChild(box);
+        replaceChildren(container, [box]);
     }
 
     function renderStats(repos) {
@@ -255,13 +265,12 @@
             { label: "GitHub Handle", value: "@" + GITHUB_USER }
         ];
 
-        statsEl.textContent = "";
-        items.forEach(function (entry) {
+        replaceChildren(statsEl, items.map(function (entry) {
             var item = createEl("div", "meta-item");
             item.appendChild(createEl("span", "meta-label", entry.label));
             item.appendChild(createEl("span", "meta-value", entry.value));
-            statsEl.appendChild(item);
-        });
+            return item;
+        }));
     }
 
     function renderLanguageFilters(repos) {
@@ -282,8 +291,7 @@
             })
         );
 
-        filtersEl.textContent = "";
-        languages.forEach(function (lang) {
+        replaceChildren(filtersEl, languages.map(function (lang) {
             var btn = createEl(
                 "button",
                 "filter-pill" + (state.language === lang ? " is-active" : ""),
@@ -297,8 +305,8 @@
                 });
                 renderReposGrid();
             });
-            filtersEl.appendChild(btn);
-        });
+            return btn;
+        }));
     }
 
     function getVisibleRepos(repos) {
@@ -312,8 +320,7 @@
         var query = state.query.toLowerCase();
 
         var filtered = getVisibleRepos(state.repos).filter(function (repo) {
-            var matchesLanguage = state.language === "All" || repo.language === state.language;
-            if (!matchesLanguage) {
+            if (state.language !== "All" && repo.language !== state.language) {
                 return false;
             }
             if (!query) {
@@ -325,13 +332,12 @@
 
         filtered.sort(function (a, b) {
             if (state.sort === "stars") {
-                return (b.stargazers_count - a.stargazers_count) ||
-                    (new Date(b.updated_at) - new Date(a.updated_at));
+                return (b.stargazers_count - a.stargazers_count) || compareByUpdatedDesc(a, b);
             }
             if (state.sort === "name") {
                 return a.name.localeCompare(b.name);
             }
-            return new Date(b.updated_at) - new Date(a.updated_at);
+            return compareByUpdatedDesc(a, b);
         });
 
         return filtered;
@@ -343,16 +349,12 @@
         }
 
         var repos = getFilteredRepos();
-        reposGrid.textContent = "";
-
         if (!repos.length) {
             renderMessage(reposGrid, "No repositories match your current filter.", false);
             return;
         }
 
-        repos.forEach(function (repo) {
-            reposGrid.appendChild(buildRepoCard(repo));
-        });
+        replaceChildren(reposGrid, repos.map(buildRepoCard));
     }
 
     function renderHomeRepos(repos) {
@@ -360,19 +362,13 @@
             return;
         }
 
-        var recent = repos.slice().sort(function (a, b) {
-            return new Date(b.updated_at) - new Date(a.updated_at);
-        }).slice(0, 3);
-
-        homeGrid.textContent = "";
+        var recent = repos.slice().sort(compareByUpdatedDesc).slice(0, 3);
         if (!recent.length) {
             renderMessage(homeGrid, "No public repositories found yet.", true);
             return;
         }
 
-        recent.forEach(function (repo) {
-            homeGrid.appendChild(buildRepoCard(repo));
-        });
+        replaceChildren(homeGrid, recent.map(buildRepoCard));
     }
 
     function renderRunnableProjects(repos) {
@@ -451,10 +447,7 @@
             });
         });
 
-        runnableGrid.textContent = "";
-        cards.forEach(function (project) {
-            runnableGrid.appendChild(buildRunnableCard(project));
-        });
+        replaceChildren(runnableGrid, cards.map(buildRunnableCard));
     }
 
     function applyRepos(repos) {

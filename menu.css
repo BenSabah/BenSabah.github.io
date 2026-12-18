@@ -30,7 +30,6 @@
 
     --border-subtle: rgba(var(--purple-soft-rgb), 0.28);
     --border-muted: rgba(var(--purple-soft-rgb), 0.18);
-    --border-control: rgba(var(--purple-soft-rgb), 0.48);
     --border-accent: rgba(var(--pink-rgb), 0.48);
 
     --shadow-primary: 0 8px 24px rgba(var(--purple-rgb), 0.4), 0 4px 16px rgba(var(--pink-rgb), 0.25);
@@ -66,7 +65,8 @@ body {
     z-index: 10;
 }
 
-.menu a:focus-visible {
+a:focus-visible,
+button:focus-visible {
     outline: 2px solid var(--blob-pink);
     outline-offset: 4px;
     border-radius: 4px;

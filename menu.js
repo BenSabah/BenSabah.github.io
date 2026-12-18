@@ -54,13 +54,6 @@
         item.addEventListener("focusin", function () {
             animateShape(item);
         });
-
-        item.addEventListener("click", function () {
-            activeItem.classList.remove("is-active");
-            item.classList.add("is-active");
-            activeItem = item;
-            animateShape(activeItem);
-        });
     });
 
     linksWrapper.addEventListener("mouseleave", function () {
