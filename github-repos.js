@@ -280,7 +280,6 @@
 
         var items = [
             { label: "Original Repos", value: String(repos.length) },
-            { label: "Total Stars", value: String(totalStars) },
             { label: "Top Language", value: topLang },
             { label: "GitHub Handle", value: "@" + GITHUB_USER }
         ];
