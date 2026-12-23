@@ -49,6 +49,8 @@ body {
     background-image:
         radial-gradient(circle at 18% 12%, rgba(var(--purple-rgb), 0.22), transparent 45%),
         radial-gradient(circle at 82% 20%, rgba(var(--pink-rgb), 0.16), transparent 42%);
+    background-size: 100% 100vh;
+    background-repeat: no-repeat;
     color: var(--text-primary);
 }
 
@@ -147,6 +149,7 @@ button:focus-visible {
 
     .menu .menu-shape {
         left: -35px;
+        top: -25px;
     }
 
     .menu .menu-shape svg {

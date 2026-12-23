@@ -16,6 +16,7 @@
             tag: "JavaScript \u2022 GitHub Pages",
             tagSuffix: "GitHub Pages",
             description: "Browser remake of the classic Dangerous Dave platformer built with JavaScript and PixiJS.",
+            image: "assets/projects/dangerous-dave-2.webp",
             liveUrl: "https://bensabah.github.io/DangerousDave2.0/",
             repoUrl: PROFILE_URL + "/DangerousDave2.0",
             preferRepoDescription: true
@@ -25,7 +26,8 @@
             title: "Hobbyt",
             tag: "Render \u2022 Live",
             tagSuffix: "Hosted on Render",
-            description: "Web application hosted on Render at hobbyt.bensabah.com.",
+            description: "Web app written in JavaScript to coordinate group events, hosted on Render at hobbyt.bensabah.com.",
+            image: "assets/projects/hobbyt.webp",
             liveUrl: "https://hobbyt.bensabah.com/",
             repoUrl: "",
             preferRepoDescription: true,
@@ -37,6 +39,7 @@
             tag: "HTML \u2022 GitHub Pages",
             tagSuffix: "GitHub Pages",
             description: "Client-side Base64 image viewer, format counter, and batch ZIP downloader.",
+            image: "assets/projects/base64-image-viewer.webp",
             liveUrl: "https://bensabah.github.io/Base64-Image-Viewer/",
             repoUrl: PROFILE_URL + "/Base64-Image-Viewer",
             preferRepoDescription: true
@@ -47,6 +50,7 @@
             tag: "Static \u2022 Backup Mirror",
             tagSuffix: "Static Backup Mirror",
             description: "Static backup mirror deployment of Sheqel Info, hosted at sheqel-info.bensabah.com.",
+            image: "assets/projects/sheqel-info.webp",
             liveUrl: "https://sheqel-info.bensabah.com/",
             repoUrl: PROFILE_URL + "/Sheqel-Info",
             preferRepoDescription: false
@@ -56,8 +60,9 @@
     var homeGrid = document.querySelector(".js-home-repos");
     var reposGrid = document.querySelector(".js-repos-grid");
     var runnableGrid = document.querySelector(".js-runnable-projects-grid");
+    var cvProjectsGrid = document.querySelector(".js-cv-projects-grid");
 
-    if (!homeGrid && !reposGrid && !runnableGrid) {
+    if (!homeGrid && !reposGrid && !runnableGrid && !cvProjectsGrid) {
         return;
     }
 
@@ -212,6 +217,17 @@
     function buildRunnableCard(project) {
         var card = createEl("article", "card repo-card");
         var body = createEl("div");
+
+        if (project.image) {
+            var thumbLink = createExternalLink("project-thumb-link", "", project.liveUrl);
+            thumbLink.setAttribute("aria-label", "Launch " + project.title);
+            var thumbImg = createEl("img", "project-thumb");
+            thumbImg.src = project.image;
+            thumbImg.alt = "Screenshot of " + project.title;
+            thumbImg.loading = "lazy";
+            thumbLink.appendChild(thumbImg);
+            body.appendChild(thumbLink);
+        }
 
         body.appendChild(createEl("span", "card-tag", project.tag));
         body.appendChild(createEl("h3", "card-heading", project.title));
@@ -419,6 +435,7 @@
                 title: entry.title,
                 tag: (match && match.language) ? match.language + " \u2022 " + entry.tagSuffix : entry.tag,
                 description: description,
+                image: entry.image,
                 liveUrl: liveUrl,
                 repoUrl: (match && isSafeHttpUrl(match.html_url)) ? match.html_url : entry.repoUrl,
                 updatedAt: match ? match.updated_at : ""
@@ -452,6 +469,42 @@
         replaceChildren(runnableGrid, cards.map(buildRunnableCard));
     }
 
+    function enrichCvProjects(repos) {
+        if (!cvProjectsGrid || !repos.length) {
+            return;
+        }
+
+        var byName = {};
+        repos.forEach(function (repo) {
+            if (repo.name) {
+                byName[repo.name.toLowerCase()] = repo;
+            }
+        });
+
+        cvProjectsGrid.querySelectorAll("[data-repo]").forEach(function (card) {
+            var candidates = (card.getAttribute("data-repo") || "").split(",");
+            var match = null;
+            for (var i = 0; i < candidates.length; i++) {
+                var key = candidates[i].trim().toLowerCase();
+                if (key && byName[key]) {
+                    match = byName[key];
+                    break;
+                }
+            }
+
+            if (!match || !isSafeHttpUrl(match.html_url)) {
+                return;
+            }
+
+            var existingActions = card.querySelector(".repo-actions");
+            if (!existingActions) {
+                var actions = createEl("div", "repo-actions");
+                actions.appendChild(createExternalLink("repo-link", "Source Code \u2192", match.html_url));
+                card.appendChild(actions);
+            }
+        });
+    }
+
     function applyRepos(repos) {
         var visibleRepos = getVisibleRepos(repos);
         state.repos = repos;
@@ -460,6 +513,7 @@
         renderLanguageFilters(visibleRepos);
         renderReposGrid();
         renderRunnableProjects(repos);
+        enrichCvProjects(repos);
     }
 
     if (searchInput) {

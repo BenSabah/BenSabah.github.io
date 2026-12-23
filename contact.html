@@ -4,6 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Ben Sabah — Back End Developer. Email contact@bensabah.com or send a message directly.">
+    <meta property="og:title" content="Ben Sabah — Contact">
+    <meta property="og:description" content="Get in touch with Ben Sabah via email at contact@bensabah.com or through the contact form.">
+    <meta property="og:type" content="website">
     <title>BenSabah - Contact</title>
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
@@ -50,9 +54,18 @@
         <span class="hero-eyebrow">Get In Touch</span>
         <h1 class="hero-title">Contact</h1>
         <p class="hero-lead">
-            Want to talk through a project, hunt down a tricky bug, or connect about developer opportunities? Send a
-            message below or reach me on GitHub.
+            Want to talk through a project, hunt down a tricky bug, or connect about developer opportunities? Email me
+            directly, send a message below, or reach me on GitHub.
         </p>
+        <div class="hero-actions">
+            <a class="social-pill" href="mailto:contact@bensabah.com">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="M22 6l-10 7L2 6"></path>
+                </svg>
+                <span>contact@bensabah.com</span>
+            </a>
+        </div>
     </header>
 
     <section class="section">
@@ -96,7 +109,9 @@
             </div>
 
             <form class="contact-form js-contact-form" action="https://script.google.com/macros/s/AKfycbzrfFvWwbfJXn-Dp0NfBBL-Y__c0VoxSYQuI5caQoAqUZLI-AphxVsNG161lKDkndoXEg/exec" method="POST">
-                <input class="form-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label>
+                    <input class="form-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+                </label>
                 <div class="form-field">
                     <label for="contact-name">Name</label>
                     <input id="contact-name" name="name" type="text" maxlength="120" placeholder="Your name" required>
