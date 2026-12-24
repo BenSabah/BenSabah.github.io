@@ -169,18 +169,17 @@
         return link;
     }
 
-    function buildRepoMeta(forks, updatedAt) {
+    function buildRepoMeta(updatedAt) {
+        if (!updatedAt) {
+            return null;
+        }
+        var updatedText = formatDate(updatedAt);
+        if (!updatedText) {
+            return null;
+        }
         var meta = createEl("div", "repo-meta");
-        if (typeof forks === "number") {
-            meta.appendChild(createEl("span", "", "Forks: " + forks));
-        }
-        if (updatedAt) {
-            var updatedText = formatDate(updatedAt);
-            if (updatedText) {
-                meta.appendChild(createEl("span", "", "Updated " + updatedText));
-            }
-        }
-        return meta.childNodes.length ? meta : null;
+        meta.appendChild(createEl("span", "", "Updated " + updatedText));
+        return meta;
     }
 
     function replaceChildren(container, nodes) {
@@ -203,7 +202,7 @@
             "card-text",
             repo.description || "Open-source project on GitHub."
         ));
-        var meta = buildRepoMeta(repo.forks_count, repo.updated_at);
+        var meta = buildRepoMeta(repo.updated_at);
         if (meta) {
             body.appendChild(meta);
         }
@@ -244,7 +243,7 @@
         body.appendChild(createEl("h3", "card-heading", project.title));
         body.appendChild(createEl("p", "card-text", project.description));
 
-        var meta = buildRepoMeta(null, project.updatedAt);
+        var meta = buildRepoMeta(project.updatedAt);
         if (meta) {
             body.appendChild(meta);
         }
