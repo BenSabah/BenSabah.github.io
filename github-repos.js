@@ -15,11 +15,11 @@
             title: "Dangerous Dave 2.0",
             tag: "JavaScript \u2022 GitHub Pages",
             tagSuffix: "GitHub Pages",
-            description: "Browser remake of the classic Dangerous Dave platformer built with JavaScript and PixiJS.",
+            description: "Playable HTML5 remake of the 1988 DOS classic Dangerous Dave, built with JavaScript, PixiJS, and Webpack. Includes all 10 levels, jetpack, gun, warp zones, F-key menus/cheats, retro cabinet UI, and mobile touch controls.",
             image: "assets/projects/dangerous-dave-2.webp",
             liveUrl: "https://bensabah.github.io/DangerousDave2.0/",
             repoUrl: PROFILE_URL + "/DangerousDave2.0",
-            preferRepoDescription: true
+            preferRepoDescription: false
         },
         {
             repoName: "SeamCarvingJS",
@@ -58,12 +58,13 @@
         {
             repoName: "Sheqel-Info",
             title: "Sheqel Info",
-            tag: "Static \u2022 Backup Mirror",
-            tagSuffix: "Static Backup Mirror",
-            description: "Static backup mirror deployment of Sheqel Info, hosted at sheqel-info.bensabah.com.",
+            tag: "HTML \u2022 GitHub Pages",
+            tagSuffix: "GitHub Pages",
+            description: "Static backup mirror deployment of Sheqel Info.",
             image: "assets/projects/sheqel-info.webp",
-            liveUrl: "https://sheqel-info.bensabah.com/",
+            liveUrl: "https://www.bensabah.com/Sheqel-Info/",
             repoUrl: PROFILE_URL + "/Sheqel-Info",
+            preferRepoHomepage: false,
             preferRepoDescription: false
         }
     ];
@@ -424,7 +425,9 @@
         FEATURED_PROJECTS.forEach(function (entry) {
             var key = entry.repoName.toLowerCase();
             var match = byName[key] || byLiveUrl[normalizeUrl(entry.liveUrl)];
-            var liveUrl = (match && isSafeHttpUrl(match.homepage)) ? match.homepage.trim() : entry.liveUrl;
+            var liveUrl = (entry.preferRepoHomepage !== false && match && isSafeHttpUrl(match.homepage))
+                ? match.homepage.trim()
+                : entry.liveUrl;
             var description = entry.description;
 
             if (entry.preferRepoDescription && match && match.description) {
