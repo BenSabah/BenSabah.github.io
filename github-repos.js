@@ -22,17 +22,6 @@
             preferRepoDescription: false
         },
         {
-            repoName: "SeamCarvingJS",
-            title: "SeamCarvingJS",
-            tag: "JavaScript \u2022 GitHub Pages",
-            tagSuffix: "GitHub Pages",
-            description: "Client-side content-aware image resizing (Seam Carving Studio) using the Forward Energy DP algorithm.",
-            image: "Assets/projects/seamcarvingjs.png",
-            liveUrl: "https://bensabah.github.io/SeamCarvingJS/",
-            repoUrl: PROFILE_URL + "/SeamCarvingJS",
-            preferRepoDescription: true
-        },
-        {
             repoName: "Hobbyt",
             title: "Hobbyt",
             tag: "Render \u2022 Live",
@@ -43,6 +32,17 @@
             repoUrl: "",
             preferRepoDescription: true,
             noteSuffix: "Hosted on Render."
+        },
+        {
+            repoName: "SeamCarvingJS",
+            title: "SeamCarvingJS",
+            tag: "JavaScript \u2022 GitHub Pages",
+            tagSuffix: "GitHub Pages",
+            description: "Client-side content-aware image resizing (Seam Carving Studio) using the Forward Energy DP algorithm.",
+            image: "Assets/projects/seamcarvingjs.png",
+            liveUrl: "https://bensabah.github.io/SeamCarvingJS/",
+            repoUrl: PROFILE_URL + "/SeamCarvingJS",
+            preferRepoDescription: true
         },
         {
             repoName: "MosesSays",
