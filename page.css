@@ -28,10 +28,17 @@
     font-weight: 700;
     line-height: 1.1;
     margin-bottom: 24px;
-    background: var(--hero-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--text-primary);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .hero-title {
+        background: var(--hero-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
 }
 
 .hero-lead {
