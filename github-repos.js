@@ -45,6 +45,18 @@
             noteSuffix: "Hosted on Render."
         },
         {
+            repoName: "MosesSays",
+            title: "Moses Says",
+            tag: "JavaScript \u2022 GitHub Pages",
+            tagSuffix: "GitHub Pages",
+            description: "Musical memory sequence game built with HTML, CSS, JavaScript, and the Web Audio API, featuring three difficulty modes, 1\u00d7\u20133\u00d7 speed multipliers, sequence replay, and persistent high scores.",
+            image: "assets/projects/mosessays.png",
+            liveUrl: "https://www.bensabah.com/MosesSays/",
+            repoUrl: PROFILE_URL + "/MosesSays",
+            preferRepoHomepage: false,
+            preferRepoDescription: true
+        },
+        {
             repoName: "Base64-Image-Viewer",
             title: "Base64 Image Viewer",
             tag: "HTML \u2022 GitHub Pages",
