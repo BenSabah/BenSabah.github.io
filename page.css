@@ -125,11 +125,11 @@
     line-height: 1.6;
     color: var(--text-dim);
     margin-bottom: 28px;
-    max-width: 620px;
 }
 
 .section-header .section-subtitle {
     margin-bottom: 0;
+    max-width: 620px;
 }
 
 .section-link,

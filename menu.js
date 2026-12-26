@@ -25,7 +25,7 @@
         if (isImmediate) {
             gsap.killTweensOf([menuItemsShape, shapePathEl]);
             gsap.set(menuItemsShape, posProps);
-            gsap.set(shapePathEl, { morphSVG: morphTarget });
+            gsap.set(shapePathEl, {morphSVG: morphTarget});
             return;
         }
 

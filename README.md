@@ -4,9 +4,11 @@
 
 <h1 align="center">Hi, I'm Ben 👋</h1>
 
-This is my personal developer portfolio and website, hosted on GitHub Pages at **[www.bensabah.com](https://www.bensabah.com)**.
+This is my personal developer portfolio and website, hosted on GitHub Pages at
+**[www.bensabah.com](https://www.bensabah.com)**.
 
-I built it as a clean, lightweight static site to share my background, projects, public GitHub work, and contact details in one place—without heavy frameworks or a build pipeline.
+I built it as a clean, lightweight static site to share my background, projects, public GitHub work, and contact details
+in one place—without heavy frameworks or a build pipeline.
 
 ## Pages
 

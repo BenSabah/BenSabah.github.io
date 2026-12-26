@@ -3,16 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Public GitHub repositories by Ben Sabah (@BenSabah), filterable by language and topic.">
-    <meta property="og:title" content="Ben Sabah — GitHub Repositories">
-    <meta property="og:description" content="Browse original public GitHub repositories by Ben Sabah.">
-    <meta property="og:type" content="website">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Public GitHub repositories by Ben Sabah (@BenSabah), filterable by language and topic."
+          name="description">
+    <meta content="Ben Sabah — GitHub Repositories" property="og:title">
+    <meta content="Browse original public GitHub repositories by Ben Sabah." property="og:description">
+    <meta content="website" property="og:type">
     <title>BenSabah - Repos</title>
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
-    <link rel="stylesheet" href="menu.css">
-    <link rel="stylesheet" href="page.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" rel="stylesheet">
+    <link href="menu.css" rel="stylesheet">
+    <link href="page.css" rel="stylesheet">
 </head>
 
 <body>
@@ -28,7 +29,7 @@
         </li>
         <li class="menu-item js-menu-item is-active"
             data-morph="M 378.1,121.2 C 408.4,150 417.2,197.9 411,245.8 404.8,293.7 383.5,341.7 353.4,370.7 303.2,419.1 198.7,427.7 144.5,383.8 86.18,336.5 67.13,221.3 111.9,161 138.6,125 188.9,99.62 240.7,90.92 292.4,82.24 345.6,90.32 378.1,121.2 Z">
-            <a href="repos.html" aria-current="page">Repos</a>
+            <a aria-current="page" href="repos.html">Repos</a>
         </li>
         <li class="menu-item js-menu-item"
             data-morph="M 189,80.37 C 232.6,46.67 352.5,67.06 350.9,124.1 349.5,173.4 311.7,168 312.4,248.1 312.9,301.1 382.5,319.2 368.5,379.1 349.4,460.6 137.7,467.5 117.6,386.3 98.68,309.7 171.5,292.2 183.6,240.1 195.7,188.2 123.8,130.7 189,80.37 Z">
@@ -38,7 +39,7 @@
     <div class="menu-shape js-shape">
         <svg viewBox="0 0 500 500">
             <defs>
-                <linearGradient id="main-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <linearGradient id="main-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
                     <stop offset="10%"/>
                     <stop offset="100%"/>
                 </linearGradient>
@@ -58,41 +59,28 @@
             to the source.
         </p>
         <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/BenSabah?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/BenSabah?tab=repositories" rel="noopener noreferrer"
+               target="_blank">
                 Open GitHub Profile
             </a>
         </div>
     </header>
 
-    <div class="meta-grid js-github-stats" aria-live="polite">
-        <div class="meta-item">
-            <span class="meta-label">Original Repos</span>
-            <span class="meta-value">&hellip;</span>
-        </div>
-        <div class="meta-item">
-            <span class="meta-label">Top Language</span>
-            <span class="meta-value">&hellip;</span>
-        </div>
-        <div class="meta-item">
-            <span class="meta-label">GitHub Handle</span>
-            <span class="meta-value">@BenSabah</span>
-        </div>
-    </div>
-
     <section class="section">
         <div class="repo-controls">
             <div class="repo-toolbar">
-                <input class="search-input js-repo-search" type="search" placeholder="Search repositories by name or description..." aria-label="Search repositories">
-                <select class="sort-select js-repo-sort" aria-label="Sort repositories">
+                <input aria-label="Search repositories" class="search-input js-repo-search"
+                       placeholder="Search repositories by name or description..." type="search">
+                <select aria-label="Sort repositories" class="sort-select js-repo-sort">
                     <option value="updated">Sort: Recently Updated</option>
                     <option value="stars">Sort: Most Stars</option>
                     <option value="name">Sort: Name (A&ndash;Z)</option>
                 </select>
             </div>
-            <div class="filter-pills js-language-filters" aria-label="Filter by language"></div>
+            <div aria-label="Filter by language" class="filter-pills js-language-filters"></div>
         </div>
 
-        <div class="card-grid card-grid-wide js-repos-grid" aria-live="polite">
+        <div aria-live="polite" class="card-grid card-grid-wide js-repos-grid">
             <div class="status-message">Loading repositories from GitHub&hellip;</div>
         </div>
     </section>

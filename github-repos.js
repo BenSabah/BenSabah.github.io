@@ -90,7 +90,6 @@
         return;
     }
 
-    var statsEl = document.querySelector(".js-github-stats");
     var filtersEl = document.querySelector(".js-language-filters");
     var searchInput = document.querySelector(".js-repo-search");
     var sortSelect = document.querySelector(".js-repo-sort");
@@ -280,39 +279,6 @@
             box.appendChild(createExternalLink("", "Browse on GitHub \u2192", PROFILE_URL + "?tab=repositories"));
         }
         replaceChildren(container, [box]);
-    }
-
-    function renderStats(repos) {
-        if (!statsEl) {
-            return;
-        }
-
-        var totalStars = 0;
-        var langCounts = {};
-
-        repos.forEach(function (repo) {
-            totalStars += repo.stargazers_count || 0;
-            if (repo.language) {
-                langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
-            }
-        });
-
-        var topLang = Object.keys(langCounts).sort(function (a, b) {
-            return langCounts[b] - langCounts[a];
-        })[0] || "Multi-stack";
-
-        var items = [
-            { label: "Original Repos", value: String(repos.length) },
-            { label: "Top Language", value: topLang },
-            { label: "GitHub Handle", value: "@" + GITHUB_USER }
-        ];
-
-        replaceChildren(statsEl, items.map(function (entry) {
-            var item = createEl("div", "meta-item");
-            item.appendChild(createEl("span", "meta-label", entry.label));
-            item.appendChild(createEl("span", "meta-value", entry.value));
-            return item;
-        }));
     }
 
     function renderLanguageFilters(repos) {
@@ -533,7 +499,6 @@
         var visibleRepos = getVisibleRepos(repos);
         state.repos = repos;
         renderHomeRepos(visibleRepos);
-        renderStats(visibleRepos);
         renderLanguageFilters(visibleRepos);
         renderReposGrid();
         renderRunnableProjects(repos);
