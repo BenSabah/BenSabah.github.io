@@ -1,6 +1,8 @@
-<p align="center">
-  <img src="https://github.com/BenSabah.png" alt="Ben Sabah" width="128" />
-</p>
+<div align="center">
+
+![Ben Sabah](https://github.com/BenSabah.png)
+
+</div>
 
 <h1 align="center">Hi, I'm Ben 👋</h1>
 
