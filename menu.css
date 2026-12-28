@@ -39,6 +39,20 @@
     --shadow-focus: 0 0 0 3px rgba(var(--pink-rgb), 0.22);
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+section[id] {
+    scroll-margin-top: 24px;
+}
+
 body {
     font-family: "Montserrat", sans-serif;
     min-height: 100vh;
@@ -92,6 +106,61 @@ button:focus-visible {
     display: block;
 }
 
+.menu > ol > .menu-item .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 25px;
+    min-width: 220px;
+    padding: 8px 0;
+    margin-top: 10px;
+    list-style: none;
+    background: rgba(18, 8, 34, 0.94);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-card-hover);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 20;
+}
+
+.menu > ol > .menu-item .sub-menu::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+}
+
+.menu > ol > .menu-item:hover .sub-menu,
+.menu > ol > .menu-item:focus-within .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.menu > ol > .menu-item .sub-menu a {
+    display: block;
+    padding: 8px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.menu > ol > .menu-item .sub-menu a:hover,
+.menu > ol > .menu-item .sub-menu a:focus-visible {
+    color: var(--text-primary);
+    background-color: var(--surface-hover);
+}
+
 .menu .menu-shape {
     position: absolute;
     left: -62px;
@@ -143,8 +212,33 @@ button:focus-visible {
     }
 
     .menu > ol > .menu-item > a {
-        margin: 30px 0;
+        margin: 30px 0 0;
         font-size: 30px;
+    }
+
+    .menu > ol > .menu-item .sub-menu {
+        position: static;
+        min-width: 0;
+        margin: 8px 0 0;
+        padding: 4px 0;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        background: transparent;
+        border: none;
+        border-left: 2px solid var(--border-subtle);
+        border-radius: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+
+    .menu > ol > .menu-item .sub-menu::before {
+        display: none;
+    }
+
+    .menu > ol > .menu-item .sub-menu a {
+        padding: 6px 14px;
     }
 
     .menu .menu-shape {
