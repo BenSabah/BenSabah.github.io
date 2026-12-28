@@ -1,92 +1,42 @@
 (function () {
     var GITHUB_USER = "BenSabah";
     var PROFILE_URL = "https://github.com/" + GITHUB_USER;
-    var CACHE_KEY = "github_repos_cache_" + GITHUB_USER;
-    var CACHE_TTL_MS = 15 * 60 * 1000;
     var PORTFOLIO_REPO = (GITHUB_USER + ".github.io").toLowerCase();
     var HIDDEN_REPOS = {
         "bensabah.github.io": true,
         "sheqel-info": true
     };
 
-    var FEATURED_PROJECTS = [
-        {
-            repoName: "DangerousDave2.0",
-            title: "Dangerous Dave 2.0",
-            tag: "JavaScript \u2022 GitHub Pages",
-            tagSuffix: "GitHub Pages",
-            description: "Playable HTML5 remake of the 1988 DOS classic Dangerous Dave, built with JavaScript, PixiJS, and Webpack. Includes all 10 levels, jetpack, gun, warp zones, F-key menus/cheats, retro cabinet UI, and mobile touch controls.",
-            image: "Assets/projects/dangerous-dave-2.png",
-            liveUrl: "https://bensabah.github.io/DangerousDave2.0/",
-            repoUrl: PROFILE_URL + "/DangerousDave2.0",
-            preferRepoDescription: false
-        },
-        {
-            repoName: "Hobbyt",
-            title: "Hobbyt",
-            tag: "Render \u2022 Live",
-            tagSuffix: "Hosted on Render",
-            description: "Web app written in JavaScript to coordinate group events, hosted on Render at hobbyt.bensabah.com.",
-            image: "Assets/projects/hobbyt.png",
-            liveUrl: "https://hobbyt.bensabah.com/",
-            repoUrl: "",
-            preferRepoDescription: true,
-            noteSuffix: "Hosted on Render."
-        },
-        {
-            repoName: "SeamCarvingJS",
-            title: "SeamCarvingJS",
-            tag: "JavaScript \u2022 GitHub Pages",
-            tagSuffix: "GitHub Pages",
-            description: "Client-side content-aware image resizing (Seam Carving Studio) using the Forward Energy DP algorithm.",
-            image: "Assets/projects/seamcarvingjs.png",
-            liveUrl: "https://bensabah.github.io/SeamCarvingJS/",
-            repoUrl: PROFILE_URL + "/SeamCarvingJS",
-            preferRepoDescription: true
-        },
-        {
-            repoName: "MosesSays",
-            title: "Moses Says",
-            tag: "JavaScript \u2022 GitHub Pages",
-            tagSuffix: "GitHub Pages",
-            description: "Musical memory sequence game built with HTML, CSS, JavaScript, and the Web Audio API, featuring three difficulty modes, 1\u00d7\u20133\u00d7 speed multipliers, sequence replay, and persistent high scores.",
-            image: "Assets/projects/mosessays.png",
-            liveUrl: "https://www.bensabah.com/MosesSays/",
-            repoUrl: PROFILE_URL + "/MosesSays",
-            preferRepoHomepage: false,
-            preferRepoDescription: true
-        },
-        {
-            repoName: "Base64-Image-Viewer",
-            title: "Base64 Image Viewer",
-            tag: "HTML \u2022 GitHub Pages",
-            tagSuffix: "GitHub Pages",
-            description: "Client-side Base64 image viewer, format counter, and batch ZIP downloader.",
-            image: "Assets/projects/base64-image-viewer.png",
-            liveUrl: "https://bensabah.github.io/Base64-Image-Viewer/",
-            repoUrl: PROFILE_URL + "/Base64-Image-Viewer",
-            preferRepoDescription: true
-        },
-        {
-            repoName: "Sheqel-Info",
-            title: "Sheqel Info",
-            tag: "HTML \u2022 GitHub Pages",
-            tagSuffix: "GitHub Pages",
-            description: "Static backup mirror deployment of Sheqel Info.",
-            image: "Assets/projects/sheqel-info.png",
-            liveUrl: "https://www.bensabah.com/Sheqel-Info/",
-            repoUrl: PROFILE_URL + "/Sheqel-Info",
-            preferRepoHomepage: false,
-            preferRepoDescription: false
-        }
+    var WEB_PROJECTS = [
+        "DangerousDave2.0",
+        "Hobbyt",
+        "SeamCarvingJS",
+        "MosesSays",
+        "Base64-Image-Viewer",
+        "Sheqel-Info"
+    ];
+
+    var DESKTOP_PROJECTS = [
+        "BlueNamer",
+        "KeyCast",
+        "SubMe",
+        "CSV2VCF",
+        "Blinkshot",
+        "PranKey",
+        "CryptoChat",
+        "SeamCarving",
+        "Damka",
+        "TTTGame2",
+        "FeistelTwistBox"
     ];
 
     var homeGrid = document.querySelector(".js-home-repos");
     var reposGrid = document.querySelector(".js-repos-grid");
     var runnableGrid = document.querySelector(".js-runnable-projects-grid");
+    var desktopGrid = document.querySelector(".js-desktop-projects-grid");
     var cvProjectsGrid = document.querySelector(".js-cv-projects-grid");
 
-    if (!homeGrid && !reposGrid && !runnableGrid && !cvProjectsGrid) {
+    if (!homeGrid && !reposGrid && !runnableGrid && !desktopGrid && !cvProjectsGrid) {
         return;
     }
 
@@ -101,31 +51,8 @@
         sort: "updated"
     };
 
-    function readCache() {
-        try {
-            var raw = sessionStorage.getItem(CACHE_KEY);
-            if (!raw) {
-                return null;
-            }
-            var parsed = JSON.parse(raw);
-            if (!parsed || Date.now() - parsed.timestamp > CACHE_TTL_MS) {
-                return null;
-            }
-            return parsed.repos;
-        } catch (err) {
-            return null;
-        }
-    }
-
-    function writeCache(repos) {
-        try {
-            sessionStorage.setItem(CACHE_KEY, JSON.stringify({
-                timestamp: Date.now(),
-                repos: repos
-            }));
-        } catch (err) {
-            // Ignore storage quota or privacy mode errors.
-        }
+    function projectImagePath(repoName) {
+        return "Assets/projects/" + repoName + ".png";
     }
 
     function isSafeHttpUrl(value) {
@@ -158,8 +85,12 @@
         });
     }
 
-    function compareByUpdatedDesc(a, b) {
-        return (Date.parse(b.updated_at) || 0) - (Date.parse(a.updated_at) || 0);
+    function compareByPushedDesc(a, b) {
+        return (Date.parse(b.pushed_at || b.updated_at) || 0) - (Date.parse(a.pushed_at || a.updated_at) || 0);
+    }
+
+    function hasTopic(repo, topic) {
+        return !!(repo && Array.isArray(repo.topics) && repo.topics.indexOf(topic) !== -1);
     }
 
     function createEl(tag, className, text) {
@@ -214,7 +145,7 @@
             "card-text",
             repo.description || "Open-source project on GitHub."
         ));
-        var meta = buildRepoMeta(repo.updated_at);
+        var meta = buildRepoMeta(repo.pushed_at || repo.updated_at);
         if (meta) {
             body.appendChild(meta);
         }
@@ -239,13 +170,16 @@
     function buildRunnableCard(project) {
         var card = createEl("article", "card repo-card");
         var body = createEl("div");
+        var primaryUrl = project.primaryUrl || project.liveUrl || project.repoUrl || PROFILE_URL;
+        var primaryLabel = project.primaryLabel || "Launch App \u2192";
 
         if (project.image) {
-            var thumbLink = createExternalLink("project-thumb-link", "", project.liveUrl);
-            thumbLink.setAttribute("aria-label", "Launch " + project.title);
-            var thumbImg = createEl("img", "project-thumb");
+            var thumbLink = createExternalLink("project-thumb-link", "", primaryUrl);
+            thumbLink.setAttribute("aria-label", "Open " + project.title);
+            var thumbClass = project.containImage ? "project-thumb project-thumb-contain" : "project-thumb";
+            var thumbImg = createEl("img", thumbClass);
             thumbImg.src = project.image;
-            thumbImg.alt = "Screenshot of " + project.title;
+            thumbImg.alt = project.title + " preview";
             thumbImg.loading = "lazy";
             thumbLink.appendChild(thumbImg);
             body.appendChild(thumbLink);
@@ -263,7 +197,9 @@
         card.appendChild(body);
 
         var actions = createEl("div", "repo-actions");
-        actions.appendChild(createExternalLink("repo-link repo-link-demo", "Launch App \u2192", project.liveUrl));
+        if (isSafeHttpUrl(project.liveUrl)) {
+            actions.appendChild(createExternalLink("repo-link repo-link-demo", primaryLabel, project.liveUrl));
+        }
 
         if (isSafeHttpUrl(project.repoUrl)) {
             actions.appendChild(createExternalLink("repo-link", "Source Code \u2192", project.repoUrl));
@@ -339,13 +275,10 @@
         });
 
         filtered.sort(function (a, b) {
-            if (state.sort === "stars") {
-                return (b.stargazers_count - a.stargazers_count) || compareByUpdatedDesc(a, b);
-            }
             if (state.sort === "name") {
                 return a.name.localeCompare(b.name);
             }
-            return compareByUpdatedDesc(a, b);
+            return compareByPushedDesc(a, b);
         });
 
         return filtered;
@@ -370,7 +303,7 @@
             return;
         }
 
-        var recent = repos.slice().sort(compareByUpdatedDesc).slice(0, 3);
+        var recent = repos.slice().sort(compareByPushedDesc).slice(0, 3);
         if (!recent.length) {
             renderMessage(homeGrid, "No public repositories found yet.", true);
             return;
@@ -379,56 +312,59 @@
         replaceChildren(homeGrid, recent.map(buildRepoCard));
     }
 
-    function renderRunnableProjects(repos) {
+    function buildRepoLookup(repos) {
+        var byName = {};
+        repos.forEach(function (repo) {
+            if (repo && repo.name) {
+                byName[repo.name.toLowerCase()] = repo;
+            }
+        });
+        return byName;
+    }
+
+    function renderRunnableProjects(repos, byName) {
         if (!runnableGrid) {
             return;
         }
 
-        var byName = {};
-        var byLiveUrl = {};
-        repos.forEach(function (repo) {
-            if (repo.name) {
-                byName[repo.name.toLowerCase()] = repo;
-            }
-            var repoLiveUrl = normalizeUrl(resolveLiveUrl(repo));
-            if (repoLiveUrl) {
-                byLiveUrl[repoLiveUrl] = repo;
-            }
-        });
-
+        var lookup = byName || buildRepoLookup(repos);
+        var loaded = repos.length > 0;
         var seenNames = {};
         var seenUrls = {};
         var cards = [];
 
-        FEATURED_PROJECTS.forEach(function (entry) {
-            var key = entry.repoName.toLowerCase();
-            var match = byName[key] || byLiveUrl[normalizeUrl(entry.liveUrl)];
-            var liveUrl = (entry.preferRepoHomepage !== false && match && isSafeHttpUrl(match.homepage))
-                ? match.homepage.trim()
-                : entry.liveUrl;
-            var description = entry.description;
-
-            if (entry.preferRepoDescription && match && match.description) {
-                description = match.description;
-                if (entry.noteSuffix && description.toLowerCase().indexOf("render") === -1) {
-                    description += " (" + entry.noteSuffix + ")";
-                }
+        WEB_PROJECTS.forEach(function (repoName) {
+            var key = repoName.toLowerCase();
+            var match = lookup[key];
+            if (loaded && !match) {
+                return;
             }
+            var liveUrl = match ? resolveLiveUrl(match) : "";
+            var repoUrl = (match && isSafeHttpUrl(match.html_url))
+                ? match.html_url
+                : PROFILE_URL + "/" + encodeURIComponent(repoName);
+            var tag = match
+                ? ((match.language || "Web") + (match.has_pages ? " \u2022 GitHub Pages" : " \u2022 Live"))
+                : "Web App";
+            var description = match
+                ? (match.description || "Open-source project on GitHub.")
+                : "Loading description from GitHub\u2026";
 
             seenNames[key] = true;
-            if (match && match.name) {
-                seenNames[match.name.toLowerCase()] = true;
+            if (liveUrl) {
+                seenUrls[normalizeUrl(liveUrl)] = true;
             }
-            seenUrls[normalizeUrl(liveUrl)] = true;
 
             cards.push({
-                title: entry.title,
-                tag: (match && match.language) ? match.language + " \u2022 " + entry.tagSuffix : entry.tag,
+                title: match ? match.name : repoName,
+                tag: tag,
                 description: description,
-                image: entry.image,
+                image: projectImagePath(match ? match.name : repoName),
                 liveUrl: liveUrl,
-                repoUrl: (match && isSafeHttpUrl(match.html_url)) ? match.html_url : entry.repoUrl,
-                updatedAt: match ? match.updated_at : ""
+                primaryUrl: liveUrl || repoUrl,
+                primaryLabel: "Launch App \u2192",
+                repoUrl: repoUrl,
+                updatedAt: match ? (match.pushed_at || match.updated_at) : ""
             });
         });
 
@@ -451,33 +387,71 @@
                 tag: repo.language ? repo.language + " \u2022 Live" : "Live Web App",
                 description: repo.description || "Deployed web project.",
                 liveUrl: liveUrl,
-                repoUrl: repo.html_url,
-                updatedAt: repo.updated_at
+                primaryUrl: liveUrl,
+                primaryLabel: "Launch App \u2192",
+                repoUrl: isSafeHttpUrl(repo.html_url) ? repo.html_url : PROFILE_URL,
+                updatedAt: repo.pushed_at || repo.updated_at
             });
         });
 
         replaceChildren(runnableGrid, cards.map(buildRunnableCard));
     }
 
-    function enrichCvProjects(repos) {
+    function renderDesktopProjects(repos, byName) {
+        if (!desktopGrid) {
+            return;
+        }
+
+        var lookup = byName || buildRepoLookup(repos);
+        var loaded = repos.length > 0;
+        var cards = [];
+        DESKTOP_PROJECTS.forEach(function (repoName) {
+            var key = repoName.toLowerCase();
+            var match = lookup[key];
+            if (loaded && !match) {
+                return;
+            }
+            var name = match ? match.name : repoName;
+            var repoUrl = (match && isSafeHttpUrl(match.html_url))
+                ? match.html_url
+                : PROFILE_URL + "/" + encodeURIComponent(repoName);
+            var hasRelease = hasTopic(match, "has-release");
+            var releaseUrl = hasRelease ? repoUrl + "/releases/latest" : "";
+            var description = match
+                ? (match.description || "Open-source project on GitHub.")
+                : "Loading description from GitHub\u2026";
+
+            cards.push({
+                title: name,
+                tag: (match && match.language ? match.language : "Desktop") + (hasRelease ? " \u2022 Release" : " \u2022 Desktop"),
+                description: description,
+                image: projectImagePath(name),
+                containImage: true,
+                liveUrl: releaseUrl,
+                primaryUrl: repoUrl,
+                primaryLabel: "Download Release \u2192",
+                repoUrl: repoUrl,
+                updatedAt: match ? (match.pushed_at || match.updated_at) : ""
+            });
+        });
+
+        replaceChildren(desktopGrid, cards.map(buildRunnableCard));
+    }
+
+    function enrichCvProjects(repos, byName) {
         if (!cvProjectsGrid || !repos.length) {
             return;
         }
 
-        var byName = {};
-        repos.forEach(function (repo) {
-            if (repo.name) {
-                byName[repo.name.toLowerCase()] = repo;
-            }
-        });
+        var lookup = byName || buildRepoLookup(repos);
 
         cvProjectsGrid.querySelectorAll("[data-repo]").forEach(function (card) {
             var candidates = (card.getAttribute("data-repo") || "").split(",");
             var match = null;
             for (var i = 0; i < candidates.length; i++) {
                 var key = candidates[i].trim().toLowerCase();
-                if (key && byName[key]) {
-                    match = byName[key];
+                if (key && lookup[key]) {
+                    match = lookup[key];
                     break;
                 }
             }
@@ -497,12 +471,14 @@
 
     function applyRepos(repos) {
         var visibleRepos = getVisibleRepos(repos);
+        var byName = buildRepoLookup(repos);
         state.repos = repos;
         renderHomeRepos(visibleRepos);
         renderLanguageFilters(visibleRepos);
         renderReposGrid();
-        renderRunnableProjects(repos);
-        enrichCvProjects(repos);
+        renderRunnableProjects(repos, byName);
+        renderDesktopProjects(repos, byName);
+        enrichCvProjects(repos, byName);
     }
 
     if (searchInput) {
@@ -519,16 +495,11 @@
         });
     }
 
-    // Show curated live projects immediately before the GitHub API responds.
+    // Show project cards immediately with matching repo names/thumbnails while GitHub API loads.
     renderRunnableProjects([]);
+    renderDesktopProjects([]);
 
-    var cached = readCache();
-    if (cached) {
-        applyRepos(cached);
-        return;
-    }
-
-    fetch("https://api.github.com/users/" + GITHUB_USER + "/repos?sort=updated&per_page=100")
+    fetch("https://api.github.com/users/" + GITHUB_USER + "/repos?sort=pushed&per_page=100")
         .then(function (response) {
             if (!response.ok) {
                 throw new Error("GitHub API error: " + response.status);
@@ -541,15 +512,13 @@
                     return !repo.fork && !repo.archived;
                 })
                 : [];
-            writeCache(originalRepos);
             applyRepos(originalRepos);
         })
         .catch(function () {
-            if (homeGrid) {
-                renderMessage(homeGrid, "Unable to load live repositories right now.", true);
-            }
-            if (reposGrid) {
-                renderMessage(reposGrid, "Unable to load live repositories right now.", true);
-            }
+            [homeGrid, reposGrid, runnableGrid, desktopGrid].forEach(function (grid) {
+                if (grid) {
+                    renderMessage(grid, "Unable to load live repositories right now.", true);
+                }
+            });
         });
 })();
