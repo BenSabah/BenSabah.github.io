@@ -12,6 +12,7 @@
         "Hobbyt",
         "SeamCarvingJS",
         "MosesSays",
+        "Sudoku",
         "Base64-Image-Viewer",
         "Sheqel-Info"
     ];
